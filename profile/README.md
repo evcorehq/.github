@@ -24,6 +24,12 @@ system speaks **OCPI** to other charging networks, so that drivers can charge
 anywhere. We build the software for both, in small pieces. Run them together, or
 take only the one you need.
 
+> [!WARNING]
+> **Everything here except [OCTANE](#octane-test-your-csms) is still in
+> development, and everything can change:** the APIs, the settings, the data
+> formats and the names. Try it, read it and tell us what you think, but do not
+> build your production on it yet. OCTANE is ready to use today.
+
 ## What do you want to do?
 
 | I want to | Use |
@@ -122,7 +128,7 @@ The OCPI engine follows the same idea: a small core with only the modules that
 OCPI requires. Every other module is a separate program, in any language, that
 you connect with one line of configuration.
 
-The engine does not run yet. You can use these parts today, before v1.0.0:
+The engine does not run yet. These parts already have code to try:
 
 - [ocpi-contract](https://github.com/evcorehq/ocpi-contract): how a module talks to
   the engine, and a tool that checks your module.
@@ -136,7 +142,9 @@ Follow the work in [ocpi](https://github.com/evcorehq/ocpi),
 ## Go libraries
 
 Each library covers one part of the specification. It checks every value against
-the rules and returns an error that says what is wrong.
+the rules and returns an error that says what is wrong. The libraries are in
+development too, also those with a version above v1.0.0, so pin the version that
+you use.
 
 | Protocol | Types | Messages | JSON or HTTP | CSMS side |
 | --- | --- | --- | --- | --- |
@@ -154,9 +162,6 @@ For the connection itself, see [ocppj-ws](https://github.com/evcorehq/ocppj-ws)
 - **The specification decides.** We add no exceptions for one vendor.
 - **Every piece works alone.** Use one library without the rest.
 - **Tests are public.** So are the design decisions, in each repository.
-
-The OCPP types, messages and JSON libraries are stable, from v1.0.0. Everything
-else is in development and can still change.
 
 ## Join in
 
