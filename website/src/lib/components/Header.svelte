@@ -179,9 +179,17 @@
     }
 
     /* Below the announcement, the header is not at the top of the window. */
-    @supports (top: anchor(--header bottom)) {
+    @supports (position-area: bottom span-all) {
         [popover] {
-            inset-block-start: calc(anchor(--header bottom) + 0.25rem);
+            position-anchor: --header;
+            position-area: bottom span-all;
+            inset-block-start: 0.25rem;
+            place-self: start;
+            max-height: calc(100% - 0.75rem);
+        }
+
+        #menu-all {
+            justify-self: end;
         }
     }
 

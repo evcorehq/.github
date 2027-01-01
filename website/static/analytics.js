@@ -35,10 +35,11 @@ function answer(accepted) {
     } catch {
         // Without storage, the answer counts for this page only.
     }
-    if (accepted) {
-        measure();
-        return;
-    }
+    if (accepted) measure();
+    else stop();
+}
+
+function stop() {
     if (measuring) gtag('consent', 'update', { analytics_storage: 'denied' });
     deleteCookies();
     // Only a new page load removes the script of Google.
@@ -152,6 +153,11 @@ for (const button of document.querySelectorAll('[data-consent]')) {
     });
     /** @type {HTMLElement} */ (button).hidden = false;
 }
+
+// A no in one tab stops the measurement in each open tab.
+addEventListener('storage', () => {
+    if (!savedAnswer()) stop();
+});
 
 const saved = savedAnswer();
 if (saved) measure();

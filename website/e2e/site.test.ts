@@ -79,6 +79,22 @@ test('the menus open below the header', async ({ page }) => {
     ).toBeVisible();
 });
 
+test('the menu fits below the announcement and the header', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 360, height: 500 });
+    await page.goto('');
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const menu = page.getByRole('navigation', { name: 'All pages' });
+    const [top, bottom, header] = await menu.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const header = element.closest('header')?.getBoundingClientRect();
+        return [box.top, box.bottom, header?.bottom ?? NaN] as const;
+    });
+    expect(top).toBeGreaterThanOrEqual(header);
+    expect(bottom).toBeLessThanOrEqual(500);
+});
+
 test('a menu closes after a link to a section of the same page', async ({
     page,
 }) => {
@@ -163,6 +179,23 @@ test.describe('the measurement of visits', () => {
         ]);
         expect(await page.evaluate(() => document.cookie)).toBe('');
         expect(others).toEqual([google]);
+    });
+
+    test('stops in each open tab', async ({ page, context, baseURL }) => {
+        const others = await visit(page, baseURL);
+        await page.getByRole('button', { name: 'Accept' }).click();
+        await expect.poll(() => others).toEqual([google]);
+        const second = await context.newPage();
+        const secondOthers = await visit(second, baseURL);
+        await expect.poll(() => secondOthers).toEqual([google]);
+
+        await page.getByRole('button', { name: 'Cookie settings' }).click();
+        await Promise.all([
+            second.waitForEvent('load'),
+            page.getByRole('button', { name: 'Refuse' }).click(),
+        ]);
+        expect(await second.evaluate(() => window.dataLayer)).toBeUndefined();
+        expect(secondOthers).toEqual([google]);
     });
 
     test('deletes old cookies after a no', async ({ page, baseURL }) => {
