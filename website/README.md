@@ -27,7 +27,8 @@ this repository. Then run this in its folder `frontend/`:
 
 ```sh
 npm ci
-npm run screenshots -- ../../.github/website/static/screens
+npm run screenshots
+cp screens/*.png ../../.github/website/static/screens/
 ```
 
 ## Rules
